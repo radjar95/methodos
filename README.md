@@ -1,34 +1,34 @@
 # methodos
 
-methodos es una skill de escritura y revisión para Codex y Claude Code. Indica cómo escribir, qué conservar del texto original y cuándo pedir información.
+methodos es una skill para Codex y Claude Code: un conjunto de instrucciones para resolver encargos con criterios explícitos. Orienta al agente en la definición del alcance, el uso de información y la evaluación de conceptos y conclusiones.
 
-Puedes aplicarla a correos, documentos o contenido de producto. Te permite dar al agente los mismos criterios de escritura y revisión en cada encargo. Sus reglas indican eliminar explicaciones innecesarias, conservar las condiciones del original y no completar datos desconocidos. También indican cómo revisar una conclusión y detectar afirmaciones sin confirmar.
+Puedes aplicarla a decisiones, argumentos, planes y textos. El agente debe distinguir hechos, inferencias y datos pendientes, conservar el significado de los conceptos y comparar alternativas con el mismo criterio. Las reglas de escritura forman parte de esa base y orientan la presentación del resultado.
 
-Al instalarla, dejas esos criterios disponibles para tus siguientes encargos. Puedes invocarla junto con tu pedido sin volver a copiar todas las reglas. Tú aportas el texto o los datos del trabajo. methodos aporta las instrucciones para redactar y revisar el resultado.
+Al instalarla, dejas esos criterios disponibles para tus siguientes encargos. Puedes invocarla junto con tu pedido sin copiar todas las reglas cada vez. Tú aportas el objetivo y la información del trabajo. methodos aporta criterios para ejecutarlo, revisarlo y comunicar el resultado.
 
 Por [Josué Acero](https://github.com/radjar95).
 
 ## Qué incluye
 
-La [base completa, versión 5.1](skills/methodos/references/base-v5.md) organiza los criterios en cuatro grupos. Cada regla conserva su identificador, sus condiciones y sus excepciones.
+La [base completa, versión 5.2](skills/methodos/references/criterium.md) reúne 95 entradas en cuatro grupos. Cada regla conserva su identificador, sus condiciones y sus excepciones.
 
 | Grupo | Contenido |
 | :--- | :--- |
-| Reglas de ejecución | 29 reglas para respetar el encargo, distinguir evidencia y autorización, resolver dudas y cerrar el trabajo. |
+| Reglas de ejecución | 29 reglas para respetar el encargo, distinguir evidencia y autorización, resolver dudas y terminar el trabajo. |
 | Criterios de razonamiento | 8 reglas sobre conceptos, conclusiones, comparaciones y conservación del sentido. |
-| Decisiones editoriales | 13 reglas sobre tratamiento, puntuación y estructura de las oraciones. |
+| Decisiones editoriales | 11 reglas sobre puntuación, citas y estructura de las oraciones. |
 | Catálogo de antipatrones | 41 identificadores para detectar defectos como sobreafirmaciones, ambigüedades, recursos inventados y explicaciones de relleno. Algunos se dividen en comprobaciones con letras. |
 
-Estas reglas expresan un criterio editorial propio. No son leyes del idioma. Incluyen el uso del tuteo, decisiones de puntuación y límites para las preguntas de aclaración. Cada regla indica cuándo aplica y qué excepciones admite.
+Cada regla indica cuándo aplica y qué excepciones admite. Las decisiones editoriales expresan preferencias de redacción. No son leyes del idioma.
 
 ## Cómo funciona
 
 1. El agente carga `SKILL.md` al invocar methodos. También puede seleccionarla por afinidad con el encargo.
-2. Lee la base completa de reglas. Si su contenido íntegro ya está disponible en la conversación, lo utiliza sin leerlo de nuevo.
+2. Lee `criterium.md` completo. Omite esa lectura solo si el contexto ya contiene íntegramente la misma referencia pública de esta versión.
 3. Aplica los criterios pertinentes durante el trabajo. Si falta información indispensable, pregunta por el dato concreto. Continúa con las acciones independientes de esa duda.
 4. Revisa el resultado dentro del alcance solicitado y entrega la respuesta. No añade un informe del método por rutina.
 
-Codex y Claude Code usan las mismas instrucciones y reglas. La skill respeta los permisos y la jerarquía de instrucciones de cada entorno.
+Codex y Claude Code usan las mismas instrucciones y reglas. Una base personal con diferencias no sustituye `criterium.md`. La skill respeta los permisos y la jerarquía de instrucciones de cada entorno.
 
 ## Estructura del repositorio
 
@@ -43,14 +43,14 @@ methodos/
         ├── agents/
         │   └── openai.yaml
         └── references/
-            └── base-v5.md
+            └── criterium.md
 ```
 
 | Archivo | Función |
 | :--- | :--- |
 | [README.md](README.md) | Presenta la skill y explica su instalación y uso. |
 | [SKILL.md](skills/methodos/SKILL.md) | Define cuándo usar methodos y cómo aplicar la base de reglas. Ambos agentes leen este archivo al usar la skill. |
-| [base-v5.md](skills/methodos/references/base-v5.md) | Contiene todas las reglas, sus condiciones y excepciones. Es la única fuente de esos criterios. |
+| [criterium.md](skills/methodos/references/criterium.md) | Contiene todas las reglas, sus condiciones y excepciones. Es la única fuente de esos criterios. |
 | [openai.yaml](skills/methodos/agents/openai.yaml) | Define el nombre visible, la descripción breve y el mensaje inicial sugerido en Codex. Claude Code usa `SKILL.md` y la referencia compartida. |
 | [LICENSE](LICENSE) | Establece la licencia MIT. La carpeta de la skill incluye una copia para conservar la atribución durante la distribución. |
 
@@ -75,7 +75,7 @@ Copia `skills/methodos` dentro de `~/.agents/skills/`. La ruta final debe ser `~
 En el chat, selecciona la skill o invócala por su nombre:
 
 ```text
-$methodos Revisa este texto. Conserva los hechos y las condiciones del original.
+$methodos Examina este encargo. Distingue los datos de las inferencias y revisa el respaldo de las conclusiones.
 ```
 
 Si no aparece, reinicia Codex y vuelve a buscarla.
@@ -87,33 +87,33 @@ Copia `skills/methodos` dentro de `~/.claude/skills/`. La ruta final debe ser `~
 En el chat, escribe:
 
 ```text
-/methodos Revisa este texto. Conserva los hechos y las condiciones del original.
+/methodos Examina este encargo. Distingue los datos de las inferencias y revisa el respaldo de las conclusiones.
 ```
 
 Esta instalación corresponde a Claude Code en tu equipo. Las sesiones de Claude en la web tienen [otras formas de cargar skills](https://code.claude.com/docs/en/skills#use-skills-in-cowork-and-cloud-sessions).
 
 ## Usar
 
-Después del nombre de la skill, indica el encargo y aporta el texto o los datos necesarios. También puedes pedir una redacción desde cero.
+Después del nombre de la skill, indica el encargo y aporta la información necesaria. También puedes pedir una redacción desde cero.
 
 | Encargo | Ejemplo de pedido |
 | :--- | :--- |
+| Evaluar una decisión | "Examina esta elección. Identifica sus premisas y revisa si la conclusión se sigue de ellas." |
+| Revisar conceptos | "Comprueba si estos dos términos designan lo mismo en este documento. Señala las diferencias relevantes para la decisión." |
+| Comparar alternativas | "Compara estas opciones con el mismo criterio. Distingue los datos confirmados de las inferencias." |
 | Revisar escritura | "Revisa este correo. Conserva sus condiciones y entrega una propuesta." |
-| Examinar un argumento | "Revisa si esta conclusión se sostiene con los datos del documento." |
-| Redactar | "Escribe el aviso con estos datos. Si falta información indispensable, pregunta por ella." |
-| Explorar alternativas | "Propón alternativas para este título sin cambiar su significado." |
 
-Por ejemplo, en una revisión de escritura:
+**Ejemplo hipotético de evaluación de una decisión**
 
-**Texto de entrada**
+**Argumento de entrada**
 
-> El informe será enviado por el equipo el viernes, siempre y cuando los datos estén completos.
+> La herramienta A cuesta menos que la herramienta B. Por eso, A es la mejor opción para el equipo.
 
-**Una revisión posible**
+**Una evaluación posible**
 
-> El equipo enviará el informe el viernes si los datos están completos.
+> La única diferencia conocida es el precio. Esa información permite identificar la opción más barata. Para elegir la mejor opción para el equipo, falta definir el criterio de decisión. Si el único objetivo es minimizar el costo, A es preferible.
 
-La revisión conserva el responsable, la fecha y la condición. No certifica esos datos. Para comprobarlos, el encargo debe incluir su verificación.
+En las revisiones de escritura, methodos conserva los datos aportados sin certificarlos. Su comprobación requiere un encargo de verificación.
 
 La skill entrega una propuesta por defecto. Si pides alternativas y omites la cantidad, entrega dos. Las instrucciones limitan las preguntas a vacíos indispensables. Una duda pendiente detiene únicamente las acciones dependientes de ella.
 

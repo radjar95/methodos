@@ -131,7 +131,7 @@ En una revisión exclusivamente de escritura se conservan los datos aportados si
 
 La invención dentro de un encargo creativo autorizado pertenece a ese encargo. Sus elementos no se presentan como hechos del mundo. Una hipótesis expresamente autorizada para explorar mantiene su condición de hipótesis.
 
-## Criterio intelectual
+## Criterios de razonamiento
 
 **C01. Aclarar una ambigüedad conceptual cuando cambie una decisión.**
 

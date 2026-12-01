@@ -2,7 +2,7 @@
 
 methodos es una skill para Codex y Claude Code: un conjunto de instrucciones para resolver encargos con criterios explícitos. Orienta al agente en la definición del alcance, el uso de información y la evaluación de conceptos y conclusiones.
 
-Puedes aplicarla a decisiones, argumentos, planes y textos. El agente debe distinguir hechos, inferencias y datos pendientes, conservar el significado de los conceptos y comparar alternativas con el mismo criterio. Las reglas de escritura forman parte de esa base y orientan la presentación del resultado.
+Puedes aplicarla a decisiones, argumentos, planes y textos. El agente debe distinguir hechos, inferencias y datos pendientes, conservar el significado de los conceptos y comparar alternativas con el mismo criterio. Los criterios editoriales orientan la presentación del resultado.
 
 Al instalarla, dejas esos criterios disponibles para tus siguientes encargos. Puedes invocarla junto con tu pedido sin copiar todas las reglas cada vez. Tú aportas el objetivo y la información del trabajo. methodos aporta criterios para ejecutarlo, revisarlo y comunicar el resultado.
 
@@ -10,16 +10,24 @@ Por [Josué Acero](https://github.com/radjar95).
 
 ## Qué incluye
 
-La [base completa, versión 5.2](skills/methodos/references/criterium.md) reúne 95 entradas en cuatro grupos. Cada regla conserva su identificador, sus condiciones y sus excepciones.
+La [base completa, versión 5.3](skills/methodos/references/criterium.md) reúne 95 entradas en cuatro grupos. Cada regla conserva su identificador, sus condiciones y sus excepciones.
 
 | Grupo | Contenido |
 | :--- | :--- |
 | Reglas de ejecución | 29 reglas para respetar el encargo, distinguir evidencia y autorización, resolver dudas y terminar el trabajo. |
 | Criterios de razonamiento | 8 reglas sobre conceptos, conclusiones, comparaciones y conservación del sentido. |
-| Decisiones editoriales | 11 reglas sobre puntuación, citas y estructura de las oraciones. |
+| Criterios editoriales | 11 reglas sobre puntuación, citas y estructura de las oraciones. |
 | Catálogo de antipatrones | 41 identificadores para detectar defectos como sobreafirmaciones, ambigüedades, recursos inventados y explicaciones de relleno. Algunos se dividen en comprobaciones con letras. |
 
-Cada regla indica cuándo aplica y qué excepciones admite. Las decisiones editoriales expresan preferencias de redacción. No son leyes del idioma.
+Cada regla indica cuándo aplica y qué excepciones admite. Los criterios editoriales expresan preferencias de redacción. No son leyes del idioma.
+
+## Ámbito de los criterios
+
+Las reglas de ejecución y los criterios de razonamiento se aplican al trabajo completo. Los criterios editoriales y los antipatrones se aplican a la prosa de las respuestas y los entregables.
+
+El código nuevo y existente, los comandos, las rutas, los identificadores y la sintaxis de Markdown siguen sus convenciones técnicas. Las preferencias editoriales no alteran los requisitos del lenguaje o formato ni los datos exactos.
+
+La prosa de comentarios y documentación dentro del código sí recibe revisión editorial. Esa revisión conserva los delimitadores, la sintaxis y los ejemplos de código.
 
 ## Cómo funciona
 
@@ -28,7 +36,9 @@ Cada regla indica cuándo aplica y qué excepciones admite. Las decisiones edito
 3. Aplica los criterios pertinentes durante el trabajo. Si falta información indispensable, pregunta por el dato concreto. Continúa con las acciones independientes de esa duda.
 4. Revisa el resultado dentro del alcance solicitado y entrega la respuesta. No añade un informe del método por rutina.
 
-Codex y Claude Code usan las mismas instrucciones y reglas. Una base personal con diferencias no sustituye `criterium.md`. La skill respeta los permisos y la jerarquía de instrucciones de cada entorno.
+Codex y Claude Code usan las mismas instrucciones y reglas. La skill respeta los permisos y la jerarquía de instrucciones de cada entorno.
+
+methodos es independiente de las bases personales. Su aplicación no incluye copiar reglas entre la skill y una base personal ni sincronizar sus archivos. Una base personal con diferencias no sustituye `criterium.md`.
 
 ## Estructura del repositorio
 

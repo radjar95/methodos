@@ -1,7 +1,7 @@
 interface:
   display_name: "methodos"
-  short_description: "Escritura y revisión con criterios explícitos"
-  default_prompt: "Usa $methodos para redactar o revisar este contenido sin cambiar sus hechos ni sus condiciones."
+  short_description: "Criterio para trabajar, razonar y decidir"
+  default_prompt: "Usa $methodos para resolver este encargo. Distingue datos de inferencias, conserva el significado de los conceptos y revisa el respaldo de las decisiones."
 
 policy:
   allow_implicit_invocation: true

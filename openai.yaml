@@ -1,0 +1,7 @@
+interface:
+  display_name: "methodos"
+  short_description: "Criterio de trabajo, evidencia y escritura"
+  default_prompt: "Usa $methodos para resolver este encargo con criterio editorial y respeto por su alcance."
+
+policy:
+  allow_implicit_invocation: true

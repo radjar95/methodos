@@ -1,20 +1,16 @@
 # methodos
 
-Criterio de trabajo y escritura para agentes de IA.
+methodos es una skill de escritura y revisión para Codex y Claude Code. Indica cómo escribir, qué conservar del texto original y cuándo pedir información.
 
-methodos es una skill para Codex y Claude Code: un conjunto de instrucciones y referencias. El agente las carga al resolver un encargo. Aquí encuentra criterios para interpretar el pedido, evaluar el respaldo de sus afirmaciones y escribir en español.
+Puedes aplicarla a correos, documentos o contenido de producto. Te permite dar al agente los mismos criterios de escritura y revisión en cada encargo. Sus reglas indican eliminar explicaciones innecesarias, conservar las condiciones del original y no completar datos desconocidos. También indican cómo revisar una conclusión y detectar afirmaciones sin confirmar.
 
-La base conecta las decisiones de trabajo con las decisiones de escritura. El agente distingue los datos aportados, las inferencias y la información pendiente cuando esa diferencia afecta una decisión. Durante la revisión, debe conservar el sentido del original, sus condiciones y su grado de certeza. Las reglas editoriales orientan la formulación de la respuesta y permiten detectar defectos concretos.
-
-Puedes usarla para escribir un correo, revisar contenido de producto, examinar un argumento o planificar un entregable. El pedido determina el trabajo. Una revisión de redacción conserva los datos sin certificarlos. Una verificación requiere fuentes o comprobaciones. Una exploración creativa permite inventar dentro del alcance autorizado.
-
-methodos no aporta hechos sobre tu producto ni una voz de marca. Esos recursos dependen del encargo. Sus reglas orientan el comportamiento del agente, pero no garantizan una respuesta correcta. La revisión del resultado sigue siendo necesaria.
+Al instalarla, dejas esos criterios disponibles para tus siguientes encargos. Puedes invocarla junto con tu pedido sin volver a copiar todas las reglas. Tú aportas el texto o los datos del trabajo. methodos aporta las instrucciones para redactar y revisar el resultado.
 
 Por [Josué Acero](https://github.com/radjar95).
 
 ## Qué incluye
 
-La [base completa, versión 5](skills/methodos/references/base-v5.md) organiza los criterios en cuatro grupos. Cada regla conserva su identificador, sus condiciones y sus excepciones.
+La [base completa, versión 5.1](skills/methodos/references/base-v5.md) organiza los criterios en cuatro grupos. Cada regla conserva su identificador, sus condiciones y sus excepciones.
 
 | Grupo | Contenido |
 | :--- | :--- |
@@ -32,7 +28,7 @@ Estas reglas expresan un criterio editorial propio. No son leyes del idioma. Inc
 3. Aplica los criterios pertinentes durante el trabajo. Si falta información indispensable, pregunta por el dato concreto. Continúa con las acciones independientes de esa duda.
 4. Revisa el resultado dentro del alcance solicitado y entrega la respuesta. No añade un informe del método por rutina.
 
-El mismo núcleo sirve para Codex y Claude Code. La skill respeta los permisos y la jerarquía de instrucciones de cada entorno.
+Codex y Claude Code usan las mismas instrucciones y reglas. La skill respeta los permisos y la jerarquía de instrucciones de cada entorno.
 
 ## Estructura del repositorio
 
@@ -53,12 +49,14 @@ methodos/
 | Archivo | Función |
 | :--- | :--- |
 | [README.md](README.md) | Presenta la skill y explica su instalación y uso. |
-| [SKILL.md](skills/methodos/SKILL.md) | Define cuándo usar methodos y cómo aplicar la base de reglas. Es el punto de entrada para ambos agentes. |
+| [SKILL.md](skills/methodos/SKILL.md) | Define cuándo usar methodos y cómo aplicar la base de reglas. Ambos agentes leen este archivo al usar la skill. |
 | [base-v5.md](skills/methodos/references/base-v5.md) | Contiene todas las reglas, sus condiciones y excepciones. Es la única fuente de esos criterios. |
 | [openai.yaml](skills/methodos/agents/openai.yaml) | Define el nombre visible, la descripción breve y el mensaje inicial sugerido en Codex. Claude Code usa `SKILL.md` y la referencia compartida. |
 | [LICENSE](LICENSE) | Establece la licencia MIT. La carpeta de la skill incluye una copia para conservar la atribución durante la distribución. |
 
 La carpeta instalable es `skills/methodos/`. Incluye instrucciones en Markdown y metadatos. No requiere scripts, conexiones externas ni claves de API propias. Las herramientas necesarias para cada encargo dependen de tu entorno.
+
+`agents/openai.yaml` es un archivo opcional de configuración para Codex. No es una dependencia de OpenAI ni impide instalar la carpeta en Claude Code. Puedes conservarlo al copiar la skill. Claude Code usa `SKILL.md` y sus referencias, según su [formato de skills con archivos de apoyo](https://code.claude.com/docs/en/skills#add-supporting-files). Codex documenta `openai.yaml` como [metadatos opcionales](https://learn.chatgpt.com/docs/build-skills#optional-metadata).
 
 ## Instalar
 
